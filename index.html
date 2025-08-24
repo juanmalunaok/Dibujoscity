@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dibujos City - Arte Urbano a Mano Alzada</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #bb86fc;
+            --secondary: #03dac6;
+            --background: #121212;
+            --surface: #1e1e1e;
+            --surface-elevated: #2d2d2d;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent: #cf6679;
+            --success: #4caf50;
+            --warning: #ffb74d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--surface);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(187, 134, 252, 0.1), rgba(3, 218, 198, 0.1));
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 60px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-secondary);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: var(--background);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(187, 134, 252, 0.3);
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(187, 134, 252, 0.5);
+        }
+
+        .cta-button.accent {
+            background: linear-gradient(90deg, var(--accent), var(--warning));
+        }
+
+        /* FOMO Section */
+        .fomo-section {
+            background: linear-gradient(135deg, rgba(207, 102, 121, 0.2), rgba(76, 175, 80, 0.2));
+            padding: 60px 0;
+            border-radius: 20px;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .fomo-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .fomo-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .fomo-text {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+        }
+
+        .fomo-counter {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .counter-item {
+            background-color: var(--surface-elevated);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 120px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .counter-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .counter-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .urgency-banner {
+            background-color: var(--accent);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Testimonials */
+        .testimonials {
+            margin-bottom: 80px;
+        }
+
+        .testimonials-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--primary);
+        }
+
+        .testimonial {
+            background-color: var(--surface-elevated);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--surface);
+            padding: 60px 0;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: var(--text-secondary);
+        }
+
+        .contact-cta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: var(--surface-elevated);
+            padding: 20px 30px;
+            border-radius: 50px;
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-item i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .floating-cta a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: var(--success);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .floating-cta a:hover {
+            transform: scale(1.1);
+            background-color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--surface);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--surface-elevated);
+            border-radius: 50%;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: var(--background);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .fomo-title {
+                font-size: 1.8rem;
+            }
+            
+            .fomo-counter {
+                flex-wrap: wrap;
+            }
+            
+            .contact-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .floating-cta {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-city"></i>
+                <div>
+                    <h1>Dibujos City</h1>
+                    <div class="tagline">Arte urbano a mano alzada</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Obras de Arte Únicas a Mano Alzada</h2>
+            <p>Dibujos urbanos originales, creados con dedicación y técnica única. Piezas que capturan la esencia de la ciudad en papel.</p>
+            <a href="https://wa.me/5491140636352?text=Hola%20estoy%20interesado%20en%20sus%20dibujos" class="cta-button" target="_blank">
+                <i class="fab fa-whatsapp"></i> Consultar Precios
+            </a>
+            <a href="https://wa.me/5491140636352?text=Hola%20quiero%20ver%20m%C3%A1s%20dibujos" class="cta-button accent" target="_blank">
+                <i class="fas fa-images"></i> Ver Colección
+            </a>
+        </div>
+    </section>
+
+    <section class="fomo-section container">
+        <div class="fomo-content">
+            <div class="urgency-banner">
+                <i class="fas fa-exclamation-triangle"></i> ¡ÚLTIMAS OBRAS DISPONIBLES!
+            </div>
+            <h2 class="fomo-title">¡No te quedes sin tu pieza única!</h2>
+            <p class="fomo-text">Estos dibujos son ediciones limitadas y se venden rápidamente. Una vez que se agoten, no habrá más disponibles.</p>
+            
+            <div class="fomo-counter">
+                <div class="counter-item">
+                    <div class="counter-value" id="pieces">3</div>
+                    <div class="counter-label">Piezas disponibles</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-value" id="interested">24</div>
+                    <div class="counter-label">Personas interesadas</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-value" id="hours">12</div>
+                    <div class="counter-label">Horas restantes</div>
+                </div>
+            </div>
+            
+            <a href="https://wa.me/5491140636352?text=Hola%20quiero%20reservar%20uno%20de%20sus%20dibujos%20antes%20de%20que%20se%20agoten" class="cta-button" target="_blank">
+                <i class="fas fa-shopping-cart"></i> Reservar Ahora
+            </a>
+        </div>
+    </section>
+
+    <section class="testimonials container">
+        <h2 class="testimonials-title">Lo que dicen nuestros clientes</h2>
+        
+        <div class="testimonial">
+            <p class="testimonial-text">"Compré un dibujo de Dibujos City y es simplemente espectacular. El detalle y la técnica son increíbles. ¡Una verdadera obra de arte!"</p>
+            <p class="testimonial-author">- Carlos M.</p>
+        </div>
+        
+        <div class="testimonial">
+            <p class="testimonial-text">"El dibujo que adquirí es el centro de atención en mi sala. Todos mis amigos preguntan dónde lo conseguí. ¡Totalmente recomendado!"</p>
+            <p class="testimonial-author">- Ana L.</p>
+        </div>
+    </section>
+
+    <section class="contact container">
+        <h2 class="contact-title">¿Interesado en adquirir un dibujo?</h2>
+        <p class="contact-subtitle">No esperes más. Contactanos ahora antes de que se agoten las últimas piezas.</p>
+        
+        <div class="contact-cta">
+            <div class="contact-item">
+                <i class="fab fa-whatsapp"></i>
+                <span>11 4063-6352</span>
+            </div>
+            
+            <a href="https://wa.me/5491140636352?text=Hola%20quiero%20comprar%20un%20dibujo" class="cta-button" target="_blank">
+                <i class="fab fa-whatsapp"></i> Comprar Ahora
+            </a>
+        </div>
+    </section>
+
+    <div class="floating-cta">
+        <a href="https://wa.me/5491140636352?text=Hola%20quiero%20comprar%20un%20dibujo" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <p class="copyright">© 2023 Dibujos City - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simulación de contador FOMO
+        document.addEventListener('DOMContentLoaded', function() {
+            // Contador de piezas disponibles
+            let pieces = 3;
+            const piecesElement = document.getElementById('pieces');
+            
+            // Contador de personas interesadas
+            let interested = 24;
+            const interestedElement = document.getElementById('interested');
+            
+            // Contador de horas restantes
+            let hours = 12;
+            const hoursElement = document.getElementById('hours');
+            
+            // Actualizar contadores cada cierto tiempo
+            setInterval(() => {
+                // Simular que alguien más se interesa
+                if (Math.random() > 0.6) {
+                    interested++;
+                    interestedElement.textContent = interested;
+                }
+                
+                // Simular que se vende una pieza
+                if (Math.random() > 0.85 && pieces > 0) {
+                    pieces--;
+                    piecesElement.textContent = pieces;
+                    
+                    if (pieces === 0) {
+                        document.querySelector('.fomo-title').textContent = '¡ÚLTIMA PIEZA DISPONIBLE!';
+                        document.querySelector('.fomo-text').textContent = 'Solo queda una pieza disponible y muchos interesados. ¡Resérvala ahora antes de que se agote!';
+                        document.querySelector('.urgency-banner').innerHTML = '<i class="fas fa-exclamation-triangle"></i> ¡QUEDA SOLO UNA PIEZA!';
+                    }
+                }
+                
+                // Reducir horas
+                if (Math.random() > 0.9 && hours > 0) {
+                    hours--;
+                    hoursElement.textContent = hours;
+                    
+                    if (hours === 0) {
+                        document.querySelector('.fomo-title').textContent = '¡OFERTA FINALIZANDO!';
+                        document.querySelector('.fomo-text').textContent = 'Las pocas piezas restantes se venderán en las próximas horas. ¡Actúa ahora!';
+                        document.querySelector('.urgency-banner').innerHTML = '<i class="fas fa-exclamation-triangle"></i> ¡OFERTA POR TERMINAR!';
+                    }
+                }
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
